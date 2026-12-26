@@ -133,47 +133,94 @@ if (yearElement) {
 }
 
 
+
 /* =========================================
-   CONTINUOUS LAVENDER SPARKLE PARTICLES
+   OPTIMIZED LAVENDER PARTICLE BACKGROUND
 ========================================= */
 
 const particleCanvas = document.getElementById("particleCanvas");
-const particleCtx = particleCanvas?.getContext("2d");
+const particleCtx = particleCanvas?.getContext("2d", {
+  alpha: true
+});
 
 if (particleCanvas && particleCtx) {
 
   let particles = [];
-  let animationFrame;
+  let animationFrame = null;
+  let lastFrameTime = 0;
+
+  const isMobile = window.matchMedia("(max-width: 767px)").matches;
 
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
+  // Lightweight settings
   const particleSettings = {
-    count: window.innerWidth < 768 ? 85 : 150,
-    minSize: 1.1,
-    maxSize: 2.5,
-    speed: 0.22
+    count: isMobile ? 38 : 110,
+    minSize: 1,
+    maxSize: isMobile ? 1.6 : 2.2,
+    speed: isMobile ? 0.12 : 0.20,
+    fps: isMobile ? 30 : 60
   };
+
+  const frameInterval = 1000 / particleSettings.fps;
+
+  // Soft glowing sparkle effect
+  function drawSparkle(particle, opacity) {
+
+    const { x, y, size } = particle;
+
+    particleCtx.save();
+
+    particleCtx.globalAlpha = opacity;
+    particleCtx.strokeStyle = "rgba(205, 185, 255, 0.9)";
+    particleCtx.fillStyle = "rgba(225, 210, 255, 1)";
+
+    particleCtx.shadowBlur = 4;
+    particleCtx.shadowColor = "rgba(167, 139, 250, 0.55)";
+    particleCtx.lineWidth = 0.7;
+
+    particleCtx.beginPath();
+    particleCtx.moveTo(x, y - size * 2.2);
+    particleCtx.lineTo(x, y + size * 2.2);
+
+    particleCtx.moveTo(x - size * 2.2, y);
+    particleCtx.lineTo(x + size * 2.2, y);
+
+    particleCtx.stroke();
+
+    particleCtx.beginPath();
+    particleCtx.arc(x, y, size * 0.65, 0, Math.PI * 2);
+    particleCtx.fill();
+
+    particleCtx.restore();
+  }
 
   function resizeParticleCanvas() {
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Lower pixel density on mobile
+    const dpr = isMobile
+      ? 1
+      : Math.min(window.devicePixelRatio || 1, 1.5);
 
-    particleCanvas.width = window.innerWidth * dpr;
-    particleCanvas.height = window.innerHeight * dpr;
+    particleCanvas.width = Math.floor(
+      window.innerWidth * dpr
+    );
+
+    particleCanvas.height = Math.floor(
+      window.innerHeight * dpr
+    );
 
     particleCanvas.style.width = `${window.innerWidth}px`;
     particleCanvas.style.height = `${window.innerHeight}px`;
 
     particleCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    particleSettings.count =
-      window.innerWidth < 768 ? 85 : 150;
-
     createParticles();
-  }
+    drawStaticParticles();
 
+  }
 
   function createParticles() {
 
@@ -184,7 +231,6 @@ if (particleCanvas && particleCtx) {
       particles.push({
 
         x: Math.random() * window.innerWidth,
-
         y: Math.random() * window.innerHeight,
 
         size:
@@ -193,12 +239,9 @@ if (particleCanvas && particleCtx) {
           particleSettings.minSize,
 
         speedX: (Math.random() - 0.5) * particleSettings.speed,
-
         speedY: (Math.random() - 0.5) * particleSettings.speed,
 
-        opacity: Math.random() * 0.65 + 0.30,
-
-        twinkle: Math.random() * 0.025 + 0.008,
+        opacity: Math.random() * 0.35 + 0.20,
 
         phase: Math.random() * Math.PI * 2
 
@@ -208,49 +251,8 @@ if (particleCanvas && particleCtx) {
 
   }
 
-
-  function drawSparkle(particle, time) {
-    const pulse = Math.sin(time * particle.twinkle + particle.phase);
-
-    const opacity = Math.max(
-      0.22,
-      Math.min(0.62, particle.opacity * 0.65 + pulse * 0.10)
-    );
-
-    const x = particle.x;
-    const y = particle.y;
-    const size = particle.size;
-
-    particleCtx.save();
-
-    particleCtx.globalAlpha = opacity;
-
-    // Softer lavender glow
-    particleCtx.shadowBlur = 6;
-    particleCtx.shadowColor = "rgba(180, 145, 255, 0.45)";
-    particleCtx.fillStyle = "rgba(205, 180, 255, 0.75)";
-
-    particleCtx.beginPath();
-    particleCtx.arc(x, y, size, 0, Math.PI * 2);
-    particleCtx.fill();
-
-    // Subtle sparkle lines
-    particleCtx.shadowBlur = 4;
-    particleCtx.strokeStyle = "rgba(210, 190, 255, 0.45)";
-    particleCtx.lineWidth = 0.5;
-
-    particleCtx.beginPath();
-    particleCtx.moveTo(x - size * 1.8, y);
-    particleCtx.lineTo(x + size * 1.8, y);
-    particleCtx.moveTo(x, y - size * 1.8);
-    particleCtx.lineTo(x, y + size * 1.8);
-    particleCtx.stroke();
-
-    particleCtx.restore();
-  }
-
-
-  function animateParticles(time = 0) {
+  // Draw particles without continuous animation
+  function drawStaticParticles() {
 
     particleCtx.clearRect(
       0,
@@ -260,50 +262,131 @@ if (particleCanvas && particleCtx) {
     );
 
     particles.forEach((particle) => {
+      drawSparkle(particle, particle.opacity);
+    });
 
-      drawSparkle(particle, time);
+    particleCtx.globalAlpha = 1;
 
-      if (!reducedMotion) {
+  }
 
-        particle.x += particle.speedX;
-        particle.y += particle.speedY;
+  function animateParticles(timestamp = 0) {
 
-        /* Wrap around screen */
+    if (document.hidden) {
+      animationFrame = null;
+      return;
+    }
 
-        if (particle.x < -10) {
-          particle.x = window.innerWidth + 10;
-        }
+    if (timestamp - lastFrameTime < frameInterval) {
+      animationFrame = requestAnimationFrame(animateParticles);
+      return;
+    }
 
-        if (particle.x > window.innerWidth + 10) {
-          particle.x = -10;
-        }
+    lastFrameTime = timestamp;
 
-        if (particle.y < -10) {
-          particle.y = window.innerHeight + 10;
-        }
+    particleCtx.clearRect(
+      0,
+      0,
+      window.innerWidth,
+      window.innerHeight
+    );
 
-        if (particle.y > window.innerHeight + 10) {
-          particle.y = -10;
-        }
+    particles.forEach((particle) => {
+      // Gentle twinkling effect
+      const pulse =
+        Math.sin(timestamp * 0.001 + particle.phase) * 0.12;
 
+      const opacity = Math.max(
+        0.15,
+        particle.opacity + pulse
+      );
+
+      drawSparkle(particle, opacity);
+
+
+      // Move particles
+      particle.x += particle.speedX;
+      particle.y += particle.speedY;
+
+      // Screen wrapping
+      if (particle.x < -5) {
+        particle.x = window.innerWidth + 5;
+      }
+
+      if (particle.x > window.innerWidth + 5) {
+        particle.x = -5;
+      }
+
+      if (particle.y < -5) {
+        particle.y = window.innerHeight + 5;
+      }
+
+      if (particle.y > window.innerHeight + 5) {
+        particle.y = -5;
       }
 
     });
 
-    /* Animation continues after intro */
+    particleCtx.globalAlpha = 1;
 
     animationFrame = requestAnimationFrame(animateParticles);
 
   }
 
+  function startParticles() {
 
+    if (reducedMotion || document.hidden || animationFrame !== null) {
+      return;
+    }
+
+    lastFrameTime = 0;
+    animationFrame = requestAnimationFrame(animateParticles);
+
+  }
+
+  function stopParticles() {
+
+    if (animationFrame !== null) {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+    }
+
+  }
+
+  // Pause animation when browser tab is hidden
+  document.addEventListener("visibilitychange", () => {
+
+    if (document.hidden) {
+      stopParticles();
+    } else if (!reducedMotion) {
+      startParticles();
+    }
+
+  });
+
+  // Resize canvas
+  let resizeTimer;
+
+  window.addEventListener("resize", () => {
+
+    clearTimeout(resizeTimer);
+
+    resizeTimer = setTimeout(() => {
+
+      resizeParticleCanvas();
+
+    }, 150);
+
+  }, { passive: true });
+
+  // Initial setup
   resizeParticleCanvas();
 
-  animateParticles();
-
-  window.addEventListener("resize", resizeParticleCanvas);
+  if (!reducedMotion) {
+    startParticles();
+  }
 
 }
+
 
 
 // =========================================
@@ -413,25 +496,25 @@ if (particleCanvas && particleCtx) {
   heroPortrait.classList.add("intro-hidden");
 
 
-// =====================================
-// SMOOTH WELCOME TEXT TYPING
-// =====================================
+  // =====================================
+  // SMOOTH WELCOME TEXT TYPING
+  // =====================================
 
-async function typeWelcomeText() {
+  async function typeWelcomeText() {
 
     for (let i = 0; i < message.length; i++) {
 
-        introText.textContent = message.substring(0, i + 1);
+      introText.textContent = message.substring(0, i + 1);
 
-        await new Promise(resolve => {
-            setTimeout(resolve, 27);
-        });
+      await new Promise(resolve => {
+        setTimeout(resolve, 27);
+      });
 
     }
 
-}
+  }
 
-await typeWelcomeText();
+  await typeWelcomeText();
 
 
   await wait(350);
