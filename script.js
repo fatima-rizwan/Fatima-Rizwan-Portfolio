@@ -156,13 +156,13 @@ if (particleCanvas && particleCtx) {
   ).matches;
 
   // Lightweight settings
-  const particleSettings = {
-    count: isMobile ? 38 : 110,
+const particleSettings = {
+    count: isMobile ? 60 : 110,
     minSize: 1,
     maxSize: isMobile ? 1.6 : 2.2,
     speed: isMobile ? 0.12 : 0.20,
     fps: isMobile ? 30 : 60
-  };
+};
 
   const frameInterval = 1000 / particleSettings.fps;
 
@@ -174,11 +174,11 @@ if (particleCanvas && particleCtx) {
     particleCtx.save();
 
     particleCtx.globalAlpha = opacity;
-    particleCtx.strokeStyle = "rgba(205, 185, 255, 0.9)";
-    particleCtx.fillStyle = "rgba(225, 210, 255, 1)";
+   particleCtx.strokeStyle = "rgba(215, 195, 255, 0.95)";
+particleCtx.fillStyle = "rgba(235, 220, 255, 1)";
 
-    particleCtx.shadowBlur = 4;
-    particleCtx.shadowColor = "rgba(167, 139, 250, 0.55)";
+    particleCtx.shadowBlur = 6;
+particleCtx.shadowColor = "rgba(167, 139, 250, 0.7)";
     particleCtx.lineWidth = 0.7;
 
     particleCtx.beginPath();
