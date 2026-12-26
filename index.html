@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fatima Rizwan | Software Engineer & Front-End Developer</title>
+    <meta name="description"
+        content="Fatima Rizwan's portfolio — Software Engineer and Front-End Developer building responsive web applications and thoughtful digital experiences with React, JavaScript and modern web technologies.">
+    <meta name="theme-color" content="#101010">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="icon" type="image/png" href="./images/fr-favicon.png">
+</head>
+
+<body class="intro-active">
+
+    <!-- SHARED PARTICLE BACKGROUND -->
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+    <!-- INTRO ANIMATION -->
+    <div class="intro-overlay" id="introOverlay">
+        <h1 class="intro-title">
+            <span id="introText"></span><span class="typing-cursor">|</span>
+        </h1>
+    </div>
+
+
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+
+            <!-- Logo -->
+            <a class="navbar-brand" href="#home" aria-label="Fatima Rizwan home">
+                Fatima<span>.</span>
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="collapse navbar-collapse" id="navbar">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- CV Dropdown (Single Button for Desktop & Mobile) -->
+            <div class="dropdown nav-cv-wrapper">
+                <button class="btn btn-custom nav-cv-btn dropdown-toggle" type="button" id="cvDropdown"
+                    data-bs-toggle="dropdown" aria-expanded="false" aria-label="CV options">
+
+                    <i class="bi bi-file-earmark-person"></i>
+                    <span class="cv-label">My CV</span>
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="cvDropdown">
+
+                    <li>
+                        <a class="dropdown-item" href="./files/Fatima-Rizwan-CV.pdf" target="_blank"
+                            rel="noopener noreferrer">
+                            <i class="bi bi-eye"></i>
+                            View CV
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item" href="./files/Fatima-Rizwan-CV.pdf" download="Fatima-Rizwan-CV.pdf">
+                            <i class="bi bi-download"></i>
+                            Download CV
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Hamburger -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar"
+                aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+        </div>
+    </nav>
+
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section id="home" class="hero-section">
+            <div class="hero-orb hero-orb-one"></div>
+            <div class="hero-orb hero-orb-two"></div>
+
+            <div class="container hero-layout">
+
+                <!-- LEFT CONTENT -->
+                <div class="hero-content reveal">
+
+                    <span class="hero-tag">
+                        <i class="bi bi-stars"></i> Welcome to my portfolio
+                    </span>
+
+                    <p class="hero-eyebrow">
+                        SOFTWARE ENGINEER · FRONT-END DEVELOPER
+                    </p>
+
+                    <h1>Hi, I'm <span>Fatima Rizwan</span></h1>
+
+                    <p class="lead">
+                        <span id="typed-role"></span>
+                    </p>
+
+                    <p class="hero-description">
+                        I build responsive, user-focused web applications with modern
+                        front-end technologies. I enjoy turning ideas into clean,
+                        functional digital experiences through code and thoughtful design.
+                    </p>
+
+                    <!-- MOBILE PROFILE IMAGE -->
+                    <div class="hero-portrait-mobile">
+                        <div class="hero-portrait-ring">
+                            <img src="./images/Fatima Pic.png" alt="Fatima Rizwan">
+                        </div>
+                    </div>
+
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-custom">
+                            Explore My Work <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                        <a href="#contact" class="btn-outline-custom">
+                            Let's Connect
+                        </a>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://github.com/fatima-rizwan" target="_blank" rel="noopener noreferrer"
+                            aria-label="GitHub">
+                            <i class="bi bi-github"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/fatimarizwan775/" target="_blank" rel="noopener noreferrer"
+                            aria-label="LinkedIn">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+
+                        <a href="https://www.behance.net/fatima-portfolio" target="_blank" rel="noopener noreferrer"
+                            aria-label="Behance">
+                            <i class="bi bi-behance"></i>
+                        </a>
+
+                        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=fatimarizwan775@gmail.com"
+                            target="_blank" rel="noopener noreferrer" aria-label="Email">
+                            <i class="bi bi-envelope-fill"></i>
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT SIDE PROFILE IMAGE -->
+                <div class="hero-portrait reveal">
+                    <div class="hero-portrait-ring">
+                        <img src="./images/Fatima Pic.png" alt="Fatima Rizwan">
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section id="about">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="section-kicker">A LITTLE INTRODUCTION</span>
+                    <h2 class="section-title">About <span>Me</span></h2>
+                </div>
+
+                <div class="about-card reveal">
+
+                    <p>
+                        I’m a <strong>Software Engineer specialized in Front-End Development</strong>,
+                        focused on building modern, responsive, and user-friendly web applications.
+                        My technical expertise includes HTML5, CSS3, JavaScript (ES6+), React.js,
+                        React Router, Redux Toolkit, Vite, Tailwind CSS, Bootstrap, and REST API
+                        integration. I also work with Flutter, Dart, Firebase Authentication,
+                        and Cloud Firestore for mobile application development.
+                    </p>
+
+                    <p>
+                        Alongside development, I bring a <strong>UI/UX Design background with Figma</strong>,
+                        combining technical skills with an understanding of user experience,
+                        visual design, and usability. My projects, including Fooderia, DayStack,
+                        TechVault, and SaveHer, demonstrate my ability to turn ideas into functional
+                        digital solutions. With a strong commitment to continuous growth, I am
+                        expanding my expertise into Back-End Development with the goal of becoming
+                        a well-rounded Full-Stack Developer, capable of building complete,
+                        scalable, and impactful software solutions.
+                    </p>
+
+                    <div class="about-details">
+                        <span>BS Software Engineering</span>
+                        <span>CGPA: 3.78</span>
+                        <span>Front-End Development</span>
+                        <span>UI/UX Design</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="section-kicker">SELECTED WORK</span>
+                    <h2 class="section-title">Featured <span>Projects</span></h2>
+                    <p class="section-subtitle">
+                        A selection of applications and interfaces I've designed and developed.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+
+                    <!-- SAVEHER -->
+                    <div class="col-lg-4 col-md-6 col-12 reveal">
+                        <article class="project-card featured-project">
+                            <img src="./images/saveher.png" alt="SaveHer women safety mobile application"
+                                loading="lazy">
+
+                            <div class="card-body">
+                                <span class="project-category">FINAL YEAR PROJECT · MOBILE APP</span>
+                                <h3>SaveHer – Women Safety App</h3>
+
+                                <p>
+                                    A women-safety mobile application featuring emergency SOS alerts, guardian
+                                    communication, secure chat and real-time location sharing.
+                                </p>
+
+                                <div class="project-tech">
+                                    <span>Flutter</span>
+                                    <span>Dart</span>
+                                    <span>Firebase</span>
+                                    <span>Cloud Firestore</span>
+                                    <span>GetX</span>
+                                    <span>Hive</span>
+                                </div>
+
+                                <div class="project-links">
+                                    <a href="https://github.com/fatima-rizwan/SaveHer-Women-Safety-App" target="_blank"
+                                        rel="noopener noreferrer" class="btn btn-outline-light">
+                                        <i class="bi bi-github"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- FOODERIA -->
+                    <div class="col-lg-4 col-md-6 col-12 reveal">
+                        <article class="project-card">
+                            <img src="./images/fooderia.PNG" alt="Fooderia recipe discovery platform" loading="lazy">
+
+                            <div class="card-body">
+                                <span class="project-category">REACT · RECIPE DISCOVERY</span>
+                                <h3>Fooderia – Recipe Journal</h3>
+
+                                <p>
+                                    A recipe discovery platform where users can search for meals, explore cuisines
+                                    and browse recipe details using TheMealDB API.
+                                </p>
+
+                                <div class="project-tech">
+                                    <span>React</span>
+                                    <span>JavaScript</span>
+                                    <span>React Router</span>
+                                    <span>REST API</span>
+                                    <span>CSS</span>
+                                </div>
+
+                                <div class="project-links">
+                                    <a href="https://fooderia-recipe-journal.vercel.app/" target="_blank"
+                                        rel="noopener noreferrer" class="btn btn-custom">
+                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
+                                    </a>
+
+                                    <a href="https://github.com/fatima-rizwan/Fooderia-Recipe-Journal" target="_blank"
+                                        rel="noopener noreferrer" class="btn btn-outline-light">
+                                        <i class="bi bi-github"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- DAYSTACK -->
+                    <div class="col-lg-4 col-md-6 col-12 reveal">
+                        <article class="project-card">
+                            <img src="./images/daystack.PNG" alt="DayStack task manager dashboard" loading="lazy">
+
+                            <div class="card-body">
+                                <span class="project-category">REACT · PRODUCTIVITY</span>
+                                <h3>DayStack – Task Manager</h3>
+
+                                <p>
+                                    A task management application for organizing daily work with task categories,
+                                    search, theme switching and a focused dashboard.
+                                </p>
+
+                                <div class="project-tech">
+                                    <span>React</span>
+                                    <span>JavaScript</span>
+                                    <span>CSS</span>
+                                    <span>Lucide Icons</span>
+                                    <span>Local Storage</span>
+                                </div>
+
+                                <div class="project-links">
+                                    <a href="https://daystack-task-manager.vercel.app/" target="_blank"
+                                        rel="noopener noreferrer" class="btn btn-custom">
+                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
+                                    </a>
+
+                                    <a href="https://github.com/fatima-rizwan/daystack-task-manager" target="_blank"
+                                        rel="noopener noreferrer" class="btn btn-outline-light">
+                                        <i class="bi bi-github"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- TECHVAULT -->
+                    <div class="col-lg-4 col-md-6 col-12 reveal">
+                        <article class="project-card">
+                            <img src="./images/techvault.PNG" alt="TechVault e-commerce store" loading="lazy">
+
+                            <div class="card-body">
+                                <span class="project-category">REACT · E-COMMERCE</span>
+                                <h3>TechVault – E-Commerce Store</h3>
+
+                                <p>
+                                    A technology-focused online store concept featuring product browsing
+                                    and a shopping-cart experience in a responsive interface.
+                                </p>
+
+                                <div class="project-tech">
+                                    <span>React</span>
+                                    <span>JavaScript</span>
+                                    <span>Tailwind CSS</span>
+                                    <span>Vite</span>
+                                </div>
+
+                                <div class="project-links">
+                                    <a href="https://tech-vault-e-commerce-store.vercel.app/" target="_blank"
+                                        rel="noopener noreferrer" class="btn btn-custom">
+                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
+                                    </a>
+
+                                    <a href="https://github.com/fatima-rizwan/Tech-Vault-E-Commerce-Store"
+                                        target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+                                        <i class="bi bi-github"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- CINEVERSE -->
+                    <div class="col-lg-4 col-md-6 col-12 reveal">
+                        <article class="project-card">
+                            <img src="./images/cineverse.png" alt="CineVerse movie discovery website" loading="lazy">
+
+                            <div class="card-body">
+                                <span class="project-category">WEB DEVELOPMENT</span>
+                                <h3>CineVerse – Movie Discovery</h3>
+
+                                <p>
+                                    A movie discovery website with movie categories, search functionality
+                                    and an engaging browsing interface.
+                                </p>
+
+                                <div class="project-tech">
+                                    <span>HTML</span>
+                                    <span>CSS</span>
+                                    <span>JavaScript</span>
+                                </div>
+
+                                <div class="project-links">
+                                    <a href="https://cineverse-nu-eight.vercel.app/" target="_blank"
+                                        rel="noopener noreferrer" class="btn btn-custom">
+                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
+                                    </a>
+
+                                    <a href="https://github.com/fatima-rizwan/CineVerse" target="_blank"
+                                        rel="noopener noreferrer" class="btn btn-outline-light">
+                                        <i class="bi bi-github"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- NETFLIX CLONE -->
+                    <div class="col-lg-4 col-md-6 col-12 reveal">
+                        <article class="project-card">
+                            <img src="./images/netflix.png" alt="Netflix-inspired streaming interface" loading="lazy">
+
+                            <div class="card-body">
+                                <span class="project-category">FRONT-END · RESPONSIVE UI</span>
+                                <h3>Netflix Clone</h3>
+
+                                <p>
+                                    A Netflix-inspired streaming interface featuring a familiar content layout
+                                    and responsive front-end design.
+                                </p>
+
+                                <div class="project-tech">
+                                    <span>HTML</span>
+                                    <span>CSS</span>
+                                    <span>JavaScript</span>
+                                </div>
+
+                                <div class="project-links">
+                                    <a href="https://netflix-xi-two-48.vercel.app/" target="_blank"
+                                        rel="noopener noreferrer" class="btn btn-custom">
+                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
+                                    </a>
+
+                                    <a href="https://github.com/fatima-rizwan/Netflix-Clone" target="_blank"
+                                        rel="noopener noreferrer" class="btn btn-outline-light">
+                                        <i class="bi bi-github"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- SPOTIFY -->
+                    <div class="col-lg-4 col-md-6 col-12 reveal">
+                        <article class="project-card">
+                            <img src="./images/spotify.png" alt="Spotify-inspired web music player" loading="lazy">
+
+                            <div class="card-body">
+                                <span class="project-category">JAVASCRIPT · MUSIC UI</span>
+                                <h3>Spotify Web Player</h3>
+
+                                <p>
+                                    A Spotify-inspired web player with a modern interface
+                                    and interactive music-player experience.
+                                </p>
+
+                                <div class="project-tech">
+                                    <span>HTML</span>
+                                    <span>CSS</span>
+                                    <span>JavaScript</span>
+                                </div>
+
+                                <div class="project-links">
+                                    <a href="https://spotify-web-player-sigma.vercel.app/" target="_blank"
+                                        rel="noopener noreferrer" class="btn btn-custom">
+                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
+                                    </a>
+
+                                    <a href="https://github.com/fatima-rizwan/Spotify-Web-Player" target="_blank"
+                                        rel="noopener noreferrer" class="btn btn-outline-light">
+                                        <i class="bi bi-github"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- CALCULATOR -->
+                    <div class="col-lg-4 col-md-6 col-12 reveal">
+                        <article class="project-card">
+                            <img src="./images/calculator.png" alt="Multipurpose calculator interface" loading="lazy">
+
+                            <div class="card-body">
+                                <span class="project-category">JAVASCRIPT · INTERACTIVE UI</span>
+                                <h3>Multipurpose Calculator</h3>
+
+                                <p>
+                                    An interactive calculator with multiple calculation options
+                                    and a custom-designed user interface.
+                                </p>
+
+                                <div class="project-tech">
+                                    <span>HTML</span>
+                                    <span>CSS</span>
+                                    <span>JavaScript</span>
+                                </div>
+
+                                <div class="project-links">
+                                    <a href="https://multipurpose-calculator-lemon.vercel.app/" target="_blank"
+                                        rel="noopener noreferrer" class="btn btn-custom">
+                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
+                                    </a>
+
+                                    <a href="https://github.com/fatima-rizwan/Multipurpose-Calculator" target="_blank"
+                                        rel="noopener noreferrer" class="btn btn-outline-light">
+                                        <i class="bi bi-github"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- SAASLY -->
+                    <div class="col-lg-4 col-md-6 col-12 reveal">
+                        <article class="project-card">
+                            <img src="./images/saasly.png" alt="Saasly SaaS landing page" loading="lazy">
+
+                            <div class="card-body">
+                                <span class="project-category">TAILWIND CSS · WEB DESIGN</span>
+                                <h3>Saasly – SaaS Landing Page</h3>
+
+                                <p>
+                                    A modern, responsive SaaS landing page with a clean layout,
+                                    polished sections and mobile-friendly design.
+                                </p>
+
+                                <div class="project-tech">
+                                    <span>HTML5</span>
+                                    <span>Tailwind CSS</span>
+                                    <span>JavaScript</span>
+                                </div>
+
+                                <div class="project-links">
+                                    <a href="https://saas-ly.vercel.app/" target="_blank" rel="noopener noreferrer"
+                                        class="btn btn-custom">
+                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
+                                    </a>
+
+                                    <a href="https://github.com/fatima-rizwan/Saasly" target="_blank"
+                                        rel="noopener noreferrer" class="btn btn-outline-light">
+                                        <i class="bi bi-github"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- FOOD RECIPE APP -->
+                    <div class="col-lg-4 col-md-6 col-12 reveal">
+                        <article class="project-card">
+                            <img src="./images/foodrecipe.png" alt="Food Recipe App" loading="lazy">
+
+                            <div class="card-body">
+                                <span class="project-category">JAVASCRIPT · RECIPE APPLICATION</span>
+                                <h3>Food Recipe App</h3>
+
+                                <p>
+                                    A recipe application that lets users search for meals
+                                    and explore recipes with data from TheMealDB API.
+                                </p>
+
+                                <div class="project-tech">
+                                    <span>HTML5</span>
+                                    <span>CSS3</span>
+                                    <span>JavaScript</span>
+                                    <span>REST API</span>
+                                </div>
+
+                                <div class="project-links">
+                                    <a href="https://food-recipe-app-fpy9.vercel.app" target="_blank"
+                                        rel="noopener noreferrer" class="btn btn-custom">
+                                        <i class="bi bi-box-arrow-up-right"></i> Live Demo
+                                    </a>
+
+                                    <a href="https://github.com/fatima-rizwan/Food-Recipe-App" target="_blank"
+                                        rel="noopener noreferrer" class="btn btn-outline-light">
+                                        <i class="bi bi-github"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- THE VELVET SPOON -->
+                    <div class="col-lg-4 col-md-6 col-12 reveal">
+                        <article class="project-card">
+                            <img src="./images/velvetspoon.jpeg" alt="The Velvet Spoon restaurant UI UX design"
+                                loading="lazy">
+
+                            <div class="card-body">
+                                <span class="project-category">UI/UX DESIGN</span>
+                                <h3>The Velvet Spoon</h3>
+
+                                <p>
+                                    A premium restaurant platform concept combining Fast Food, Live BBQ
+                                    and Bakery services into one seamless digital experience.
+                                </p>
+
+                                <div class="project-tech">
+                                    <span>Figma</span>
+                                </div>
+
+                                <div class="project-links">
+                                    <a href="https://www.behance.net/gallery/250925931/The-Velvet-Spoon-Restaurant-UIUX-Case-Study"
+                                        target="_blank" rel="noopener noreferrer" class="btn btn-custom">
+                                        <i class="bi bi-behance"></i> Case Study
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- CAREPOINT -->
+                    <div class="col-lg-4 col-md-6 col-12 reveal">
+                        <article class="project-card">
+                            <img src="./images/carepoint.png" alt="CarePoint Health Center UI UX design" loading="lazy">
+
+                            <div class="card-body">
+                                <span class="project-category">UI/UX DESIGN</span>
+                                <h3>CarePoint Health Center</h3>
+
+                                <p>
+                                    A patient-focused healthcare website designed to simplify medical
+                                    service discovery and appointment booking through intuitive user journeys.
+                                </p>
+
+                                <div class="project-tech">
+                                    <span>Figma</span>
+                                </div>
+
+                                <div class="project-links">
+                                    <a href="https://www.behance.net/gallery/260414875/CarePoint-Health-Center-Healthcare-UIUX-Case-Study"
+                                        target="_blank" rel="noopener noreferrer" class="btn btn-custom">
+                                        <i class="bi bi-behance"></i> Case Study
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                </div>
+
+                <div class="text-center mt-5 reveal">
+                    <a href="https://github.com/fatima-rizwan" target="_blank" rel="noopener noreferrer"
+                        class="more-projects-btn">
+                        Explore More on GitHub <i class="bi bi-arrow-up-right"></i>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <span class="section-kicker">WHAT I WORK WITH</span>
+                    <h2 class="section-title">Technical <span>Skills</span></h2>
+                    <p class="section-subtitle">
+                        Tools and technologies I use to build and design digital experiences.
+                    </p>
+                </div>
+
+                <div class="row g-3">
+
+                    <div class="col-6 col-md-3 reveal">
+                        <div class="skill-box"><i class="bi bi-code-square"></i>
+                            <h3>React</h3>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 reveal">
+                        <div class="skill-box"><i class="bi bi-braces"></i>
+                            <h3>JavaScript (ES6+)</h3>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 reveal">
+                        <div class="skill-box"><i class="bi bi-diagram-3"></i>
+                            <h3>React Router</h3>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 reveal">
+                        <div class="skill-box"><i class="bi bi-arrow-repeat"></i>
+                            <h3>React Hooks</h3>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 reveal">
+                        <div class="skill-box"><i class="bi bi-box"></i>
+                            <h3>Redux Toolkit</h3>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 reveal">
+                        <div class="skill-box"><i class="bi bi-lightning-charge"></i>
+                            <h3>Vite</h3>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 reveal">
+                        <div class="skill-box"><i class="bi bi-filetype-html"></i>
+                            <h3>HTML5</h3>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 reveal">
+                        <div class="skill-box"><i class="bi bi-filetype-css"></i>
+                            <h3>CSS3</h3>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 reveal">
+                        <div class="skill-box"><i class="bi bi-wind"></i>
+                            <h3>Tailwind CSS</h3>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 reveal">
+                        <div class="skill-box"><i class="bi bi-bootstrap-fill"></i>
+                            <h3>Bootstrap</h3>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 reveal">
+                        <div class="skill-box"><i class="bi bi-cloud-arrow-down"></i>
+                            <h3>REST API Integration</h3>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 reveal">
+                        <div class="skill-box"><i class="bi bi-phone"></i>
+                            <h3>Flutter & Dart</h3>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 reveal">
+                        <div class="skill-box"><i class="bi bi-fire"></i>
+                            <h3>Firebase & Firestore</h3>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 reveal">
+                        <div class="skill-box"><i class="bi bi-palette"></i>
+                            <h3>UI/UX Design</h3>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 reveal">
+                        <div class="skill-box"><i class="bi bi-git"></i>
+                            <h3>Git & GitHub</h3>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 reveal">
+                        <div class="skill-box"><i class="bi bi-phone-landscape"></i>
+                            <h3>Responsive Design</h3>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact">
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span class="section-kicker">HAVE A PROJECT OR OPPORTUNITY?</span>
+
+                    <h2 class="section-title">
+                        Let's Get In <span>Touch</span>
+                    </h2>
+
+                    <p class="section-subtitle">
+                        I'm open to connecting about front-end development opportunities,
+                        collaborations and interesting projects.
+                    </p>
+
+                </div>
+
+                <div class="contact-links reveal">
+
+                    <a href="https://github.com/fatima-rizwan" target="_blank" rel="noopener noreferrer"
+                        class="contact-btn">
+                        <i class="bi bi-github"></i>
+                        <span>GitHub</span>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/fatimarizwan775/" target="_blank" rel="noopener noreferrer"
+                        class="contact-btn">
+                        <i class="bi bi-linkedin"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=fatimarizwan775@gmail.com"
+                        target="_blank" rel="noopener noreferrer" class="contact-btn">
+                        <i class="bi bi-envelope-fill"></i>
+                        <span>Email</span>
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© <span id="current-year">2026</span> Fatima Rizwan. Designed & Developed with care.</p>
+
+        <div class="footer-links">
+            <a href="https://github.com/fatima-rizwan" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <i class="bi bi-github"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/fatimarizwan775/" target="_blank" rel="noopener noreferrer"
+                aria-label="LinkedIn">
+                <i class="bi bi-linkedin"></i>
+            </a>
+
+            <a href="#home" aria-label="Back to top">
+                <i class="bi bi-arrow-up-circle"></i>
+            </a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./script.js"></script>
+
+</body>
+
+</html>
